@@ -4,6 +4,7 @@ const mongoose= require("mongoose");
 const path = require("path");
 const ejsMate = require("ejs-mate");
 const client = require("./models/Dsbhise.js")
+const clientnew = require("./models/contact.js")
 
 
 
@@ -79,6 +80,29 @@ app.post("/Book/welcome", async (req, res) => {
       Phone: Phone,
       Email: Email,
       help: help
+    });
+
+    await newClient.save();
+
+    console.log("Client saved successfully");
+
+    res.render("./listing/welcome.ejs", { name });
+  } catch (err) {
+    console.log(err);
+    res.status(500).send("Something went wrong");
+  }
+});
+
+app.post("/Book/welcomenew", async (req, res) => {
+  try {
+    let { name, service, Message, Phone, Email } = req.body;
+
+    let newClient = new clientnew({
+      Name: name,
+      service: service,
+      Message: Message,
+      Phone: Phone,
+      Email: Email,
     });
 
     await newClient.save();
